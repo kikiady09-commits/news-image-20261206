@@ -104,8 +104,12 @@ function main(): void {
     fail(`entry.png is ${png.length} bytes, over the ${BYTE_CAP} byte cap.`);
   }
   const { width, height } = inspectChunks(png);
-  if (width > SIDE_CAP || height > SIDE_CAP) {
-    fail(`entry.png is ${width}x${height}, over the ${SIDE_CAP}x${SIDE_CAP} cap.`);
+  if (width !== SIDE_CAP || height !== SIDE_CAP) {
+    fail(
+      `entry.png is ${width}x${height}; this page is laid out at exactly ` +
+        `${SIDE_CAP}x${SIDE_CAP}, so a different size would be cropped or ` +
+        `letterboxed by the grader instead of filling the page.`,
+    );
   }
   if (width === 0 || height === 0) {
     fail("entry.png declares a zero width or height.");
